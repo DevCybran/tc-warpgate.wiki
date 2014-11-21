@@ -1,3 +1,19 @@
+## FAQ
+_Who should use tc-warpgate?_  
+> System admins, networkers, ... well, no end-users.
+
+_What can tc-warpgate be used for?_  
+> a) To make sure that your tc configuration is working as expected! A nice visualization makes it a lot easier and more comfortable.  
+> b) As an on-demand network traffic monitor/visualizer. Remember, it is not intended as a long-term monitoring solution, as tc-warpgate does not store any information on its own.
+
+_How does it work?_  
+> tc-warpgate is basically a HTML5/canvas frontend paired with a PHP backend. As you open it in your browser, the warpgate will fetch information and statistics directly from tc, parse them, and visualize them using javascript.
+
+_Do I have to configure tc-warpgate before using it?_  
+> Well, not really. See the [installation instructions below](#installation-instructions). You might want to configure the webserver it is running on.
+
+
+
 ## Features
 * realtime monitoring for tc
 * visualization of qdiscs and classes (and htb rate and ceil)
@@ -5,7 +21,6 @@
 * commenting qdiscs and classes
 * view qdisc and class statistics
 * persistent storage of user-defined settings
-* pure HTML5/canvas GUI, PHP backend
 
 ## Caveats
 * poor GUI performance on heavy traffic (reducing the particle count in _warpgate.config.js_ may help)
