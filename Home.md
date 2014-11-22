@@ -12,6 +12,11 @@ _How does it work?_
 _Do I have to configure tc-warpgate before using it?_  
 > Well, not really. See the [installation instructions below](#installation-instructions). You might want to configure the webserver it is running on.
 
+_How does it actually look like?_
+> Like this:  
+> ![The warpgate in action!](http://warpgate.dl.ntcomputer.de/images/warpgate1s.jpg)  
+> [Better resolution](http://warpgate.dl.ntcomputer.de/images/warpgate1.jpg)
+
 _I have another question/concern that is not being answered! What do I do?_
 > Have a look at the rest of the document, maybe the [usage instructions](#usage-instructions) might help you?  
 > If not, you can [write me an email](mailto:devcybran@ntcomputer.de)!
