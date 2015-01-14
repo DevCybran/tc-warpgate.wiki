@@ -1,4 +1,5 @@
 ## FAQ
+
 _Who should use tc-warpgate?_  
 > System admins, networkers, ... well, no end-users.
 
@@ -22,6 +23,7 @@ _I have another question/concern that is not being answered! What do I do?_
 > If not, you can [write me an email](mailto:devcybran@ntcomputer.de)!
 
 ## Features
+
 * realtime monitoring for tc
 * visualization of qdiscs and classes (and htb rate and ceil)
 * configurable interface-specific maximum throughput
@@ -30,10 +32,12 @@ _I have another question/concern that is not being answered! What do I do?_
 * persistent storage of user-defined settings
 
 ## Caveats
+
 * poor GUI performance on heavy traffic (reducing the particle count in _warpgate.config.js_ may help)
 * though there are some checks against malformed requests, I do not guarantee security in any way. **Make sure only system admins or trusted users have access to tc-warpgate.**
 * currently, additional information is only processed for htb classes (you may add a ticket requesting special treatment of other classes, together with an example tc setup for testing purposes)
 * tested only using pfifo_fast, pfifo, sfq and htb. Should also work for any other qdiscs / classes though.
+* the UI is not suited for mobile devices.
 
 ## Installation instructions
 
@@ -49,9 +53,16 @@ example: `sudo chown www-data /var/www/html/config.json && sudo chmod 644 /var/w
 ## Usage instructions
 
 ### Overview
+
 The warpgate consists of two mayor parts:
+
 1. **The interface header**. Contains the currently selected interface name, its current throughput (2nd line) and its configured maximum throughput (3rd line).
 2. **The warpgate itself**. The warpgate contains multiple rings and ring segments, of which each represents a qdisc or class. The innermost ring represents the root qdisc. The more a ring segment is filled, the higher is the load of the particular qdisc or class. The higher the overall bandwidth usage is, the more particles will spawn and move to the center of the warpgate (dequeuing).
 
 ### Navigation
-1. **Select the interface to be monitored**: 
+
+1. **Select the interface to be monitored**:  
+Move your mouse over the interface header. A list of all interfaces will be displayed. Simply click on any interface to select it and start monitoring it. When you move to mouse away from the interfaces list, the list will disappear after a short period of time.
+2. **Adjust the maximum interface throughput**:  
+By default, each interface has its maximum achievable throughput set to its link speed. This may be inappropriate under certain circumstances, for example, when an interface is used as a WAN interface but has a link speed of 1Gbps or 10Gbps.  
+First, select the interface you want to edit as described in (1). Click on the maximum throughput of the selected interface (this is the 3rd line). An overlay will appear where you can enter the new maximum throughput. Be aware that it cannot be greater than the auto detected link speed. When saving, the entered maximum throughput will be stored on the server, which makes configuration necessary only once.
