@@ -56,36 +56,43 @@ example: `sudo chown www-data /var/www/html/config.json && sudo chmod 644 /var/w
 
 The warpgate consists of two mayor parts:
 
-1. **The interface header**. Contains the currently selected interface name, its current throughput (2nd line) and its configured maximum throughput (3rd line).
-2. **The warpgate itself**. The warpgate contains multiple rings and ring segments, of which each represents a qdisc or class. The innermost ring represents the root qdisc. The more a ring segment is filled, the higher is the load of the particular qdisc or class. The higher the overall bandwidth usage is, the more particles will spawn and move to the center of the warpgate (dequeuing). Depending on the tc configuration, it may take a few seconds until the warpgate is fully build. Changes to the tc configuration will be reflected by the warpgate in realtime.
+- **The interface header:**  
+Contains the currently selected interface name, its current throughput (2nd line) and its configured maximum throughput (3rd line).
+- **The warpgate itself:**  
+The warpgate contains multiple rings and ring segments, of which each represents a qdisc or class. The innermost ring represents the root qdisc. The more a ring segment is filled, the higher is the load of the particular qdisc or class. The higher the overall bandwidth usage is, the more particles will spawn and move to the center of the warpgate (dequeuing). Depending on the tc configuration, it may take a few seconds until the warpgate is fully build. Changes to the tc configuration will be reflected by the warpgate in realtime.
 
 ### Navigation & Interaction
 
-1. **Select the interface to be monitored**:  
+- **Select the interface to be monitored:**  
 Move your cursor over the interface header. A list of all interfaces will be displayed. Simply click on any interface to select it and start monitoring it. Each interface has its own color, which will be applied to the whole warpgate upon selection. When you move to cursor away from the interfaces list, the list will disappear after a short period of time.
-2. **Adjust the maximum interface throughput**:  
+- **Adjust the maximum interface throughput:**  
 By default, each interface has its maximum achievable throughput set to its link speed. This may be inappropriate under certain circumstances, for example, when an interface is used as a WAN interface but has a link speed of 1Gbps or 10Gbps.  
 First, select the interface you want to edit as described in (1). Click on the maximum throughput of the selected interface (this is the 3rd line). An overlay will appear where you can enter the new maximum throughput. Be aware that it cannot be greater than the auto detected link speed. When saving, the entered maximum throughput will be stored on the server, which makes configuration necessary only once.
-3. **Control the warpgate's viewport**:  
+- **Control the warpgate's viewport:**  
 Drag and drop the warpgate to move it around.  
 Use the mousewheel or the scrollbar to zoom in and out.
-4. **Display information about a qdisc/class**:  
+- **Display information about a qdisc/class:**  
 Move your cursor above a ring segment to display additional information and usage statistics about the corresponding qdisc/class.
-5. **Expand a qdisc/class**:  
+- **Expand a qdisc/class:**  
 Sometimes it is necessary to view a qdisc or class in greater detail, because its allocated display size is not large enough.  
 Click on a ring segment (representing the qdisc/class) to expand it. Click on the expanded ring to retract it to its original size.  
 Be aware that child classes/qdiscs will be expanded as well, while parent classes/qdiscs will be hidden.  
 Once you have expanded a qdisc/class, you can expand its children as well. Note that you will have to retract each expanded element individually, beginning at the outermost element.
-6. **Comment a qdisc/class**:  
+- **Comment a qdisc/class:**  
 Double-click a ring segment to add or edit comments for the corresponding qdisc/class. An overlay will appear which enables you to enter a comment headline and text. The entered comments will be displayed alongside the information about the qdisc/class and will be stored on the server.
 
 ### Interpreting information
 
-1. **Warpgate structure:**  
+- **Warpgate structure:**  
 As mentioned above, the warpgate consists of multiple rings or ring segments, of which the innermost represents the root qdisc. Around it are ring segments representing classes of the root qdisc. Around those are qdiscs /  child classes attached to those classes, and so on.  
 You can distinguish qdiscs from classes by either looking at their name at the detail display (move the cursor above them!) or by their color. Classes are colored slightly darker than qdiscs.  
-The size of each ring segment is derived from the element's ceil (if configured) or rate (if configured) or implicit rate (taken from its parent). If it is too small, expand it as described above.  
+The size of each ring segment is derived from the element's ceil (if configured) or rate (if configured) or implicit rate (taken from its parent). If it is too small, expand it as described above.
+- **Usage visualization:**    
 Each ring segment is filled according to the qdisc's/class' current load. If it is empty (gray and only outline visible), no packets are traversing the qdisc/class. When being filled by the interface's color, the qdisc's/class' rate or implicit rate usage is being visualized; for example, if being halfway filled, 50% of the rate is being used at the moment. Additionaly, classes may be filled with a white color; if that happens, the class is exceeding its configured rate and is using its ceil! When being fully filled with a white color, the class is at 100% ceil usage. When being half way filled with a white color, the class uses 100% of its configured rate added to 50% of the difference between ceil and rate.
 
 > An example for this specific situation:  
 > The class configuration contains a rate of 100kbps and ceil of 200kbps. When halfway filled with a white color, it is therefore using 100kbs + (50% * (200kbps-100kbps)) = 150kbps. Conclusion: Halfway filled means as much as using 50% of the speed in between ceil and rate.
+
+- **Detailed display:**  
+The following information will be displayed when hovering a qdisc/class:  
+Note that all information are being updated frequently, close to realtime. All speeds are averaged over the last second (by default).
