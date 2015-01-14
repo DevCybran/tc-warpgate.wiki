@@ -47,3 +47,11 @@ example: `sudo chown www-data /var/www/html/config.json && sudo chmod 644 /var/w
 5. finished! Open up the webservers address in a browser to start monitoring.
 
 ## Usage instructions
+
+### Overview
+The warpgate consists of two mayor parts:
+1. **The interface header**. Contains the currently selected interface name, its current throughput (2nd line) and its configured maximum throughput (3rd line).
+2. **The warpgate itself**. The warpgate contains multiple rings and ring segments, of which each represents a qdisc or class. The innermost ring represents the root qdisc. The more a ring segment is filled, the higher is the load of the particular qdisc or class. The higher the overall bandwidth usage is, the more particles will spawn and move to the center of the warpgate (dequeuing).
+
+### Navigation
+1. **Select the interface to be monitored**: 
