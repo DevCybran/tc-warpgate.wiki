@@ -1,8 +1,5 @@
 ## FAQ
 
-_Who should use tc-warpgate?_  
-> System admins, networkers, ... well, no end-users.
-
 _What can tc-warpgate be used for?_  
 > a) To make sure that your tc configuration is working as expected! A nice visualization makes it a lot easier and more comfortable.  
 > b) As an on-demand network traffic monitor/visualizer. Remember, it is not intended as a long-term monitoring solution, as tc-warpgate does not store any information on its own.
