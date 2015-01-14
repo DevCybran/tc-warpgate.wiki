@@ -57,12 +57,24 @@ example: `sudo chown www-data /var/www/html/config.json && sudo chmod 644 /var/w
 The warpgate consists of two mayor parts:
 
 1. **The interface header**. Contains the currently selected interface name, its current throughput (2nd line) and its configured maximum throughput (3rd line).
-2. **The warpgate itself**. The warpgate contains multiple rings and ring segments, of which each represents a qdisc or class. The innermost ring represents the root qdisc. The more a ring segment is filled, the higher is the load of the particular qdisc or class. The higher the overall bandwidth usage is, the more particles will spawn and move to the center of the warpgate (dequeuing).
+2. **The warpgate itself**. The warpgate contains multiple rings and ring segments, of which each represents a qdisc or class. The innermost ring represents the root qdisc. The more a ring segment is filled, the higher is the load of the particular qdisc or class. The higher the overall bandwidth usage is, the more particles will spawn and move to the center of the warpgate (dequeuing). Depending on the tc configuration, it may take a few seconds until the warpgate is fully build. Changes to the tc configuration will be reflected by the warpgate in realtime.
 
-### Navigation
+### Navigation & Interaction
 
 1. **Select the interface to be monitored**:  
-Move your mouse over the interface header. A list of all interfaces will be displayed. Simply click on any interface to select it and start monitoring it. When you move to mouse away from the interfaces list, the list will disappear after a short period of time.
+Move your cursor over the interface header. A list of all interfaces will be displayed. Simply click on any interface to select it and start monitoring it. When you move to cursor away from the interfaces list, the list will disappear after a short period of time.
 2. **Adjust the maximum interface throughput**:  
 By default, each interface has its maximum achievable throughput set to its link speed. This may be inappropriate under certain circumstances, for example, when an interface is used as a WAN interface but has a link speed of 1Gbps or 10Gbps.  
 First, select the interface you want to edit as described in (1). Click on the maximum throughput of the selected interface (this is the 3rd line). An overlay will appear where you can enter the new maximum throughput. Be aware that it cannot be greater than the auto detected link speed. When saving, the entered maximum throughput will be stored on the server, which makes configuration necessary only once.
+3. **Control the warpgate's viewport**:  
+Drag and drop the warpgate to move it around.  
+Use the mousewheel or the scrollbar to zoom in and out.
+4. **Display information about a qdisc/class**:  
+Move your cursor above a ring segment to display additional information and usage statistics about the corresponding qdisc/class.
+5. **Expand a qdisc/class**:  
+Sometimes it is necessary to view a qdisc or class in greater detail, because its allocated display size is not large enough.  
+Click on a ring segment (representing the qdisc/class) to expand it. Click on the expanded ring to retract it to its original size.  
+Be aware that child classes/qdiscs will be expanded as well, while parent classes/qdiscs will be hidden.  
+Once you have expanded a qdisc/class, you can expand its children as well. Note that you will have to retract each expanded element individually, beginning at the outermost element.
+6. **Comment a qdisc/class**:  
+Double-click a ring segment to add or edit comments for the corresponding qdisc/class. An overlay will appear which enables you to enter a comment headline and text. The entered comments will be displayed alongside the information about the qdisc/class and will be stored on the server.
